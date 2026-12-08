@@ -9,66 +9,57 @@ public class PopulateButtons : MonoBehaviour
 
     [SerializeField] private UIDocument UIdocument;
     private VisualElement UIContainer;
-    private VisualElement optionsContainer;
+    private VisualElement optionsContainerForBases;
+    private VisualElement optionsContainerForIngredients;
     private Button finishButton;
     [SerializeField] private DrinkMaker DrinkMaker;
-    private Action<Option> onOptionSelectedCallback;
     void Awake()
     {
-        UIContainer = UIdocument.rootVisualElement.Q<VisualElement>("MainPanel");
-        optionsContainer = UIdocument.rootVisualElement.Q<VisualElement>("OptionsContainer");
-        //cancelButton = UIdocument.rootVisualElement.Q<Button>("CancelButton");
-        //cancelButton.clicked += CancelButtonClicked;
-        finishButton = UIdocument.rootVisualElement.Q<Button>("FinishButton");
-        finishButton.clicked += FinishButtonClicked;
-        HidePanel();
-
         if (Instance != null && Instance != this)
         {
             Destroy(gameObject);
             return;
         }
         Instance = this;
+
+        UIContainer = UIdocument.rootVisualElement.Q<VisualElement>("MainPanel");
+        optionsContainerForBases = UIdocument.rootVisualElement.Q<VisualElement>("OptionsContainerForBases");
+        optionsContainerForIngredients = UIdocument.rootVisualElement.Q<VisualElement>("OptionsContainerForIngredients");
+
+        finishButton = UIdocument.rootVisualElement.Q<Button>("FinishButton");
+        finishButton.clicked += FinishButtonClicked;
+        HidePanel();
     }
 
     // Store callback (onSelected) as onIngredientSelectedCallback 
-    public void GiveOptions(List<Option> optionsList, Action<Option> onSelected)
+    public void GiveBasesOptions(List<Option> optionsList, Action<Option> onSelected)
     {
-        onOptionSelectedCallback = onSelected;
-        HidePanel();
         ShowPanel();
-        PopulateButton(optionsList);
+        PopulateButton(optionsContainerForBases, optionsList);
+    }
+    public void GiveIngredientsOptions(List<Option> optionsList, Action<Option> onSelected)
+    {
+        ShowPanel();
+        PopulateButton(optionsContainerForIngredients, optionsList);
     }
 
-    public void PopulateButton(List<Option> optionsList)
+    public void PopulateButton(VisualElement container, List<Option> optionsList)
     {
         // Clear existing buttons
-        optionsContainer.Clear();
+        container.Clear();
 
         foreach (var option in optionsList)
         {
             // Create a button
-            var ingredientButton = new Button(() => OnOptionSelected(option))
-            {
-                text = option.optionName
-            };
-            ingredientButton.AddToClassList("seed-button"); // used seed button's styling to test
-            optionsContainer.Add(ingredientButton);
-            if (!option.isOptionAvailable) 
-            {
-                ingredientButton.SetEnabled(false);
-            }
+            // invoke the action when the button is clicked
+            var button = new Button(() => option.action?.Invoke()) { text = option.optionName };
+
+            button.AddToClassList("seed-button"); // used seed button's styling to test
+            container.Add(button);
+            button.SetEnabled(option.isOptionAvailable && !option.isSelected);
+            container.Add(button);
         }
     }
-
-    // Tell the button what to do if clicked
-    private void OnOptionSelected(Option option)
-    {
-        HidePanel();
-        onOptionSelectedCallback?.Invoke(option);
-        onOptionSelectedCallback = null; // avoid a stale callback firing next time
-    }
-
     public void ShowPanel()
     {
         UIContainer.style.display = DisplayStyle.Flex;
@@ -82,6 +73,5 @@ public class PopulateButtons : MonoBehaviour
         HidePanel();
         // finish drink logic
         DrinkMaker.Serve();
-        onOptionSelectedCallback = null; // avoid a stale callback firing next time
     }
 }

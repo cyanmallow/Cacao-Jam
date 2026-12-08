@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Ingredient
   ingredientName: Lemon
   ingredientProperty: 02000000
-  amountInStock: 0
+  ingredientAmount: 8

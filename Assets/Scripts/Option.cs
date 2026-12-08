@@ -8,6 +8,7 @@ public class Option
     public bool isOptionAvailable;
     public Action action;
     public string unavailableReason;
-    public List<Property> ingredientProperty;
+    public List<Property> optionProperty;
+    public bool isSelected;
 
 }

@@ -66,7 +66,9 @@ public class Customer : MonoBehaviour, IInteractable
             yield return null; // skip a frame so the opening click isn't counted
             yield return new WaitUntil(() => Mouse.current.leftButton.wasPressedThisFrame);
         }
-        drinkPanel.SetActive(true);
+        // after the last line, wait for a click to close the panel and show the drink options
+        dialoguePanel.SetActive(false);
+        DrinkMakerMenu.Instance.ShowDrinkMakerMenu();
         state = State.Ordering;
     }
 
@@ -78,7 +80,7 @@ public class Customer : MonoBehaviour, IInteractable
         if (state != State.Ordering) return;
         state = State.Done;
         dialoguePanel.SetActive(false);
-        drinkPanel.SetActive(false);
+        DrinkMakerMenu.Instance.FinishDrink();
         Debug.Log("Order finished!");
         spawner.LeaveCounter();
 
@@ -96,7 +98,6 @@ public class Customer : MonoBehaviour, IInteractable
     {
         GoTo(spawner.Door.position, () => Destroy(gameObject));
     }
-
 
     // make typewriter effect
     IEnumerator Type(string line)
