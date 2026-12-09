@@ -4,15 +4,15 @@ using UnityEngine;
 public class CustomerData : ScriptableObject
 {
     public string displayName;
-    public bool isNamed;
-    // used to track unlocks
-    public string storyId;
     // for normal customers, pick one at random
     [TextArea] public string[] orderLines;
-    // or a prefab/sprite, whatever you use
-    public Material material;
+    public bool isNamed;
+    public string storyId;
+    public Sprite NPCSprite;
 
     public Property preferredProperty; // preferences
-    public int preferredAmount; // x times preffered properties appear
-    public int baseReward; // get automatically if there exists preffered properties in the drink
+    public int minBonus; // x times preffered properties appear
+    public int maxBonus; // x times preffered properties appear
+    public int minBaseReward; // get automatically if there exists preffered properties in the drink
+    public int maxBaseReward; // get automatically if there exists preffered properties in the drink
 }

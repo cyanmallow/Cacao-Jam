@@ -12,6 +12,7 @@ public class PopulateButtons : MonoBehaviour
     private VisualElement optionsContainerForBases;
     private VisualElement optionsContainerForIngredients;
     private Button finishButton;
+    private Button clearButton;
     [SerializeField] private DrinkMaker DrinkMaker;
     void Awake()
     {
@@ -25,6 +26,9 @@ public class PopulateButtons : MonoBehaviour
         UIContainer = UIdocument.rootVisualElement.Q<VisualElement>("MainPanel");
         optionsContainerForBases = UIdocument.rootVisualElement.Q<VisualElement>("OptionsContainerForBases");
         optionsContainerForIngredients = UIdocument.rootVisualElement.Q<VisualElement>("OptionsContainerForIngredients");
+
+        clearButton = UIdocument.rootVisualElement.Q<Button>("ClearButton");
+        clearButton.clicked += () => DrinkMaker.Clear();
 
         finishButton = UIdocument.rootVisualElement.Q<Button>("FinishButton");
         finishButton.clicked += FinishButtonClicked;

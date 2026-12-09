@@ -45,9 +45,9 @@ public class Drink
         ? properties[order.preferredProperty]
         : 0;
 
-        int difference = Mathf.Abs(amount - order.preferredAmount);
+        int difference = Mathf.Abs(amount - Random.Range(order.minBonus, order.maxBonus + 1));
 
-        int reward = order.baseReward - difference * 3;
+        int reward = Random.Range(order.minBaseReward, order.maxBaseReward + 1) - difference * 3;
 
         return Mathf.Max(0, reward);
     }

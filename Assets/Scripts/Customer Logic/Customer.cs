@@ -28,8 +28,9 @@ public class Customer : MonoBehaviour, IInteractable
         this.dialoguePanel = dialoguePanel;
         this.dialogueText = dialogueText;
 
-        if (data.material != null)
-            GetComponentInChildren<Renderer>().material = data.material;
+        var spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+        if (data.NPCSprite != null && spriteRenderer != null)
+            spriteRenderer.sprite = data.NPCSprite;
     }
 
     // walking logic
