@@ -16,16 +16,13 @@ public class PopulateButtons : MonoBehaviour
     [SerializeField] private DrinkMaker DrinkMaker;
     void Awake()
     {
-        if (Instance != null && Instance != this)
-        {
-            Destroy(gameObject);
-            return;
-        }
         Instance = this;
 
-        UIContainer = UIdocument.rootVisualElement.Q<VisualElement>("MainPanel");
+        UIContainer = UIdocument.rootVisualElement.Q<VisualElement>("WholePanel");
         optionsContainerForBases = UIdocument.rootVisualElement.Q<VisualElement>("OptionsContainerForBases");
         optionsContainerForIngredients = UIdocument.rootVisualElement.Q<VisualElement>("OptionsContainerForIngredients");
+
+        // base
 
         clearButton = UIdocument.rootVisualElement.Q<Button>("ClearButton");
         clearButton.clicked += () => DrinkMaker.Clear();
@@ -78,4 +75,15 @@ public class PopulateButtons : MonoBehaviour
         // finish drink logic
         DrinkMaker.Serve();
     }
+    public void DisplayProperties(List<Property> properties)
+    {
+        var propertiesContainer = UIdocument.rootVisualElement.Q<VisualElement>("PropertiesContainer");
+        propertiesContainer.Clear();
+        foreach (var property in properties)
+        {
+            var label = new Label(property.ToString());
+            propertiesContainer.Add(label);
+        }
+    }
+
 }

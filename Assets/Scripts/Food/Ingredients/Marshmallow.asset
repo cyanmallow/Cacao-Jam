@@ -13,5 +13,6 @@ MonoBehaviour:
   m_Name: Marshmallow
   m_EditorClassIdentifier: Assembly-CSharp::Ingredient
   ingredientName: Marshmallow
-  ingredientProperty: 0000000003000000
-  amountInStock: 1
+  ingredientProperty: 00000000
+  ingredientAmount: 3
+  ingredientSprite: {fileID: 21300000, guid: f0c58ef3ca018d143856fdee89e83bf0, type: 3}

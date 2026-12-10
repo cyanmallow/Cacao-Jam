@@ -13,8 +13,14 @@ MonoBehaviour:
   m_Name: NPC1
   m_EditorClassIdentifier: Assembly-CSharp::CustomerData
   displayName: Customer
-  isNamed: 0
-  storyId: 
   orderLines:
   - Can I have a hot chocolate?
-  material: {fileID: 0}
+  isNamed: 0
+  storyId: 
+  NPCSprite: {fileID: 0}
+  preferredProperty: 0
+  preferredBase: {fileID: 11400000, guid: f39c4a5f285344b40be76d49d7fb3c07, type: 2}
+  minBonus: 2
+  maxBonus: 3
+  minBaseReward: 1
+  maxBaseReward: 1

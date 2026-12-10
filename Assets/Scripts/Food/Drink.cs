@@ -39,16 +39,19 @@ public class Drink
         properties[property]++;
     }
 
-    public int CalculateReward(CustomerData order)
+    public int CalculateReward(CustomerData customer, int bonus, int baseReward)
     {
-        int amount = properties.ContainsKey(order.preferredProperty)
-        ? properties[order.preferredProperty]
-        : 0;
+        properties.TryGetValue(customer.preferredProperty, out int amount);
 
-        int difference = Mathf.Abs(amount - Random.Range(order.minBonus, order.maxBonus + 1));
+        //if (amount == 0) return 0;   // no preferred property, no bonus 
+        // no bonus, not end right there
+        if (amount == 0) { 
+            bonus = 0;
+        }
+        if (baseDrink != customer.preferredBase)
+            baseReward = 0;  // no base reward if the base doesn't match the preferred base
+        Debug.Log($"Preferred property: {customer.preferredProperty}, Amount in drink: {amount}, Bonus: {bonus}, Base reward: {baseReward}");
 
-        int reward = Random.Range(order.minBaseReward, order.maxBaseReward + 1) - difference * 3;
-
-        return Mathf.Max(0, reward);
+        return Mathf.Max(1, baseReward + bonus*amount);  // price = base + bonus * amount of preferred properties
     }
 }

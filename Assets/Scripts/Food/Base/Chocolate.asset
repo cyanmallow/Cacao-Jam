@@ -15,3 +15,4 @@ MonoBehaviour:
   baseName: Chocolate
   baseProperty: 00000000
   baseAmount: 5
+  baseSprite: {fileID: 21300000, guid: f0c58ef3ca018d143856fdee89e83bf0, type: 3}

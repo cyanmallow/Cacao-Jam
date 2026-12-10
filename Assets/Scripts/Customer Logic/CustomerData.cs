@@ -10,9 +10,10 @@ public class CustomerData : ScriptableObject
     public string storyId;
     public Sprite NPCSprite;
 
-    public Property preferredProperty; // preferences
+    public Property preferredProperty; 
+    public BaseDrink preferredBase;
     public int minBonus; // x times preffered properties appear
-    public int maxBonus; // x times preffered properties appear
-    public int minBaseReward; // get automatically if there exists preffered properties in the drink
-    public int maxBaseReward; // get automatically if there exists preffered properties in the drink
+    public int maxBonus; 
+    public int minBaseReward; // get automatically if the drinks base matches the preferredBase
+    public int maxBaseReward;
 }

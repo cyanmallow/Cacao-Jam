@@ -1,14 +1,33 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 public class DrinkMakerMenu : MonoBehaviour
 {
     [SerializeField] private List<Ingredient> allIngredients = new();
     [SerializeField] private List<BaseDrink> allBases = new();
     public static DrinkMakerMenu Instance { get; private set; }
+
+    // show ingredients as theyre chosen
+    [SerializeField] private UIDocument UIdocument;
+    private VisualElement spot1;
+    private VisualElement spot2;
+    private VisualElement spot3;
+    private VisualElement spot4;
+
+
+
     private void Awake()
     {
         Instance = this;
+    }
+    private void Start()
+    {
+        spot1 = UIdocument.rootVisualElement.Q<VisualElement>("Spot1");
+        spot2 = UIdocument.rootVisualElement.Q<VisualElement>("Spot2");
+        spot3 = UIdocument.rootVisualElement.Q<VisualElement>("Spot3");
+        spot4 = UIdocument.rootVisualElement.Q<VisualElement>("Spot4");
+
     }
     private DrinkMaker DrinkMaker => FindAnyObjectByType<DrinkMaker>();
     public void ShowDrinkMakerMenu()
@@ -50,5 +69,19 @@ public class DrinkMakerMenu : MonoBehaviour
     public void FinishDrink()
     {
         DrinkMaker.Serve();
+    }
+    public void DisplayDrinkProperties(List<Property> properties)
+    {
+        PopulateButtons.Instance.DisplayProperties(properties);
+    }
+    public void DisplayBaseChosen(BaseDrink baseDrink)
+    {
+        spot1.style.backgroundImage = baseDrink != null ? new StyleBackground(baseDrink.baseSprite) : null;
+    }
+    public void DisplayIngredientsChosen(List<Ingredient> ingredients)
+    {
+        spot2.style.backgroundImage = ingredients.Count > 0 ? new StyleBackground(ingredients[0].ingredientSprite) : null;
+        spot3.style.backgroundImage = ingredients.Count > 1 ? new StyleBackground(ingredients[1].ingredientSprite) : null;
+        spot4.style.backgroundImage = ingredients.Count > 2 ? new StyleBackground(ingredients[2].ingredientSprite) : null;
     }
 }

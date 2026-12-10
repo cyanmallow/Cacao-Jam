@@ -14,6 +14,9 @@ public class Customer : MonoBehaviour, IInteractable
     [SerializeField] float sittingTime = 20f;
     CustomerSpawner spawner;
     NavMeshAgent agent;
+    // calculate price
+    public int bonus;
+    public int baseReward;
 
     private void Awake()
     {
@@ -31,6 +34,10 @@ public class Customer : MonoBehaviour, IInteractable
         var spriteRenderer = GetComponentInChildren<SpriteRenderer>();
         if (data.NPCSprite != null && spriteRenderer != null)
             spriteRenderer.sprite = data.NPCSprite;
+
+        bonus = UnityEngine.Random.Range(data.minBonus, data.maxBonus + 1);
+        baseReward = UnityEngine.Random.Range(data.minBaseReward, data.maxBaseReward + 1);
+        Debug.Log($"Customer {data.displayName} initialized with bonus {bonus} and base reward {baseReward}");
     }
 
     // walking logic
@@ -76,15 +83,18 @@ public class Customer : MonoBehaviour, IInteractable
     // sitting logic
     // FinishOrder needs a reference to the current customer order
     // so we pass it in from the spawner
-    public void FinishOrder()
+    public void FinishOrder(Drink drink)
     {
         if (state != State.Ordering) return;
         state = State.Done;
         dialoguePanel.SetActive(false);
-        DrinkMakerMenu.Instance.FinishDrink();
-        Debug.Log("Order finished!");
-        spawner.LeaveCounter();
 
+        // calculate drink price
+        int reward = drink.CalculateReward(data, bonus, baseReward);
+        Debug.Log($"Calculated reward: {reward}");
+        Coin.Instance.AddCoins(reward);
+
+        spawner.LeaveCounter();
         var table = spawner.GetFreeTable();
         if (table == null) { Leave(); return; }          // no seat: take it to go
         GoTo(table.seat.position, () => StartCoroutine(Sit(table)));

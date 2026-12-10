@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -10,4 +9,5 @@ public class Ingredient : ScriptableObject
     public string ingredientName;
     public List<Property> ingredientProperty;
     public int ingredientAmount;
+    public Sprite ingredientSprite;
 }

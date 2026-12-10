@@ -7,4 +7,5 @@ public class BaseDrink : ScriptableObject
     public string baseName;
     public List<Property> baseProperty;
     public int baseAmount;
+    public Sprite baseSprite;
 }

@@ -13,8 +13,14 @@ MonoBehaviour:
   m_Name: Classmate
   m_EditorClassIdentifier: Assembly-CSharp::CustomerData
   displayName: Classmate
+  orderLines:
+  - sweet milk
   isNamed: 1
   storyId: 
-  orderLines:
-  - Hello!
-  material: {fileID: 0}
+  NPCSprite: {fileID: 0}
+  preferredProperty: 0
+  preferredBase: {fileID: 11400000, guid: 21d8967a46cef4b4a9c01b59b1bf2bec, type: 2}
+  minBonus: 3
+  maxBonus: 6
+  minBaseReward: 1
+  maxBaseReward: 2

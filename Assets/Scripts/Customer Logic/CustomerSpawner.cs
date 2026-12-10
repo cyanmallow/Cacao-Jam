@@ -52,7 +52,7 @@ public class CustomerSpawner : MonoBehaviour
     public void ServeCurrent(Drink drink)
     {
         if (atCounter == null) return;
-        atCounter.FinishOrder();
+        atCounter.FinishOrder(drink);
     }
     public void LeaveCounter()
     {
