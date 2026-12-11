@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Cinnamon
   m_EditorClassIdentifier: Assembly-CSharp::Ingredient
   ingredientName: Cinnamon
-  ingredientProperty: 0000000003000000
-  ingredientAmount: 3
+  ingredientProperty: 03000000
+  ingredientCost: 5
   ingredientSprite: {fileID: 21300000, guid: f0c58ef3ca018d143856fdee89e83bf0, type: 3}

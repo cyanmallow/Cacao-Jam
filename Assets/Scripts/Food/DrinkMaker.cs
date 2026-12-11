@@ -52,6 +52,8 @@ public class DrinkMaker : MonoBehaviour
         if (selectedBase == null) return false;  // no base selected, cannot serve
         var drink = new Drink(selectedBase, new List<Ingredient>(addedIngredients));
         spawner.ServeCurrent(drink);
+        // spend coins
+        Coin.Instance.SpendCoins(drink.GetTotalCost());
         Clear();
         return true;
     }

@@ -58,4 +58,13 @@ public class Drink
 
         return Mathf.Max(1, baseReward + bonus*amount);  // price = base + bonus * amount of preferred properties
     }
+    public int GetTotalCost()
+    {
+        int totalCost = baseDrink.baseCost;
+        foreach (var ingredient in ingredients)
+        {
+            totalCost += ingredient.ingredientCost;
+        }
+        return totalCost;
+    }
 }

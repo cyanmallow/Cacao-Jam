@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Ingredient
   ingredientName: Lemon
   ingredientProperty: 02000000
-  ingredientAmount: 8
+  ingredientCost: 2
   ingredientSprite: {fileID: 21300000, guid: f0c58ef3ca018d143856fdee89e83bf0, type: 3}

@@ -25,3 +25,8 @@ MonoBehaviour:
     requiredBase: {fileID: 11400000, guid: f39c4a5f285344b40be76d49d7fb3c07, type: 2}
     minBaseReward: 5
     maxBaseReward: 10
+  - lines:
+    - Can I have a hot coffee, please?
+    requiredBase: {fileID: 11400000, guid: 63d002f29a8cc2a478b47bb5d54ddbcf, type: 2}
+    minBaseReward: 2
+    maxBaseReward: 5

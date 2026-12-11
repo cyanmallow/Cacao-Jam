@@ -51,20 +51,33 @@ public class PopulateButtons : MonoBehaviour
 
         foreach (var option in optionsList)
         {
-            // Create a button
-            // invoke the action when the button is clicked
-            var button = new Button(() => option.action?.Invoke()) { 
-                text = option.optionName };
+            var button = new Button(() => option.action?.Invoke());
+            button.AddToClassList("seed-button");
+            button.AddToClassList("option-button");
 
-            button.AddToClassList("seed-button"); // used seed button's styling to test
+            string allProps = option.optionProperty != null && option.optionProperty.Count > 0
+                ? string.Join(", ", option.optionProperty)
+                : "-";
 
-            var optionProperty = new Label(option.optionProperty.ToString());
-            optionProperty.pickingMode = PickingMode.Ignore;
+            // left: name
+            var nameLabel = new Label(option.optionName) { pickingMode = PickingMode.Ignore };
+            nameLabel.AddToClassList("option-name");
 
-            var optionCost = new Label($"Cost: {option.optionCost}");
-            button.Add(optionProperty);
-            button.Add(optionCost);
+            // right: column with property on top, cost below
+            var rightColumn = new VisualElement { pickingMode = PickingMode.Ignore };
+            rightColumn.AddToClassList("option-right");
 
+            var propLabel = new Label(allProps) { pickingMode = PickingMode.Ignore };
+            propLabel.AddToClassList("option-props");
+
+            var costLabel = new Label($"Cost: {option.optionCost}") { pickingMode = PickingMode.Ignore };
+            costLabel.AddToClassList("option-cost");
+
+            rightColumn.Add(propLabel);
+            rightColumn.Add(costLabel);
+
+            button.Add(nameLabel);
+            button.Add(rightColumn);
             container.Add(button);
         }
     }

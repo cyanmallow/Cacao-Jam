@@ -21,16 +21,9 @@ public class Coin : MonoBehaviour
     }
     public void SpendCoins(int amount)
     {
-        if (totalCoins >= amount)
-        {
-            totalCoins -= amount;
-            Debug.Log("Total Coins: " + totalCoins);
-            UpdateCoinUI();
-        }
-        else
-        {
-            Debug.Log("Not enough coins!");
-        }
+        totalCoins -= amount;
+        Debug.Log("Total Coins: " + totalCoins);
+        UpdateCoinUI();
     }
     public void UpdateCoinUI()
     {
