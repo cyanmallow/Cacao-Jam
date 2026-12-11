@@ -93,11 +93,15 @@ public class Customer : MonoBehaviour, IInteractable
         if (state != State.Ordering) return;
         state = State.Done;
         dialoguePanel.SetActive(false);
+        // spend coins
+        int spent = drink.GetTotalCost();
+        Coin.Instance.SpendCoins(spent);
 
         // calculate drink price
         int reward = drink.CalculateReward(currentOrder, data, bonus, baseReward);
         Debug.Log($"Calculated reward: {reward}");
         Coin.Instance.AddCoins(reward);
+        NotifyUILogic.Instance.DisplayNotification($"Spent {spent} coins and earned {reward} coins!");
 
         spawner.LeaveCounter();
         var table = spawner.GetFreeTable();

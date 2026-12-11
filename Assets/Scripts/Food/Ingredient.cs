@@ -9,5 +9,6 @@ public class Ingredient : ScriptableObject
     public string ingredientName;
     public List<Property> ingredientProperty;
     public int ingredientCost;
+    public int ingredientSellPrice;
     public Sprite ingredientSprite;
 }

@@ -27,6 +27,26 @@ public class DrinkMakerMenu : MonoBehaviour
         spot2 = UIdocument.rootVisualElement.Q<VisualElement>("Spot2");
         spot3 = UIdocument.rootVisualElement.Q<VisualElement>("Spot3");
         spot4 = UIdocument.rootVisualElement.Q<VisualElement>("Spot4");
+
+        spot1.style.backgroundSize = new BackgroundSize(BackgroundSizeType.Contain);
+        spot1.style.backgroundPositionX = new BackgroundPosition(BackgroundPositionKeyword.Center);
+        spot1.style.backgroundPositionY = new BackgroundPosition(BackgroundPositionKeyword.Center);
+        spot1.style.backgroundRepeat = new BackgroundRepeat(Repeat.NoRepeat, Repeat.NoRepeat);
+
+        spot2.style.backgroundSize = new BackgroundSize(BackgroundSizeType.Contain);
+        spot2.style.backgroundPositionX = new BackgroundPosition(BackgroundPositionKeyword.Center);
+        spot2.style.backgroundPositionY = new BackgroundPosition(BackgroundPositionKeyword.Center);
+        spot2.style.backgroundRepeat = new BackgroundRepeat(Repeat.NoRepeat, Repeat.NoRepeat);
+
+        spot3.style.backgroundSize = new BackgroundSize(BackgroundSizeType.Contain);
+        spot3.style.backgroundPositionX = new BackgroundPosition(BackgroundPositionKeyword.Center);
+        spot3.style.backgroundPositionY = new BackgroundPosition(BackgroundPositionKeyword.Center);
+        spot3.style.backgroundRepeat = new BackgroundRepeat(Repeat.NoRepeat, Repeat.NoRepeat);
+
+        spot4.style.backgroundSize = new BackgroundSize(BackgroundSizeType.Contain);
+        spot4.style.backgroundPositionX = new BackgroundPosition(BackgroundPositionKeyword.Center);
+        spot4.style.backgroundPositionY = new BackgroundPosition(BackgroundPositionKeyword.Center);
+        spot4.style.backgroundRepeat = new BackgroundRepeat(Repeat.NoRepeat, Repeat.NoRepeat);
     }
     private DrinkMaker DrinkMaker => FindAnyObjectByType<DrinkMaker>();
     public void ShowDrinkMakerMenu()
@@ -78,6 +98,7 @@ public class DrinkMakerMenu : MonoBehaviour
     public void DisplayBaseChosen(BaseDrink baseDrink)
     {
         spot1.style.backgroundImage = baseDrink != null ? new StyleBackground(baseDrink.baseSprite) : null;
+
     }
     public void DisplayIngredientsChosen(List<Ingredient> ingredients)
     {

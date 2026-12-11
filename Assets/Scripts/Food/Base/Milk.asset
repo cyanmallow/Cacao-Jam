@@ -15,4 +15,5 @@ MonoBehaviour:
   baseName: Milk
   baseProperty: 00000000
   baseCost: 8
-  baseSprite: {fileID: 21300000, guid: f0c58ef3ca018d143856fdee89e83bf0, type: 3}
+  baseSellPrice: 10
+  baseSprite: {fileID: 1654123231, guid: 4f095e0df8955fc4784e16a6f03b19cb, type: 3}

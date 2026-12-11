@@ -15,4 +15,5 @@ MonoBehaviour:
   ingredientName: Marshmallow
   ingredientProperty: 00000000
   ingredientCost: 6
-  ingredientSprite: {fileID: 21300000, guid: f0c58ef3ca018d143856fdee89e83bf0, type: 3}
+  ingredientSellPrice: 8
+  ingredientSprite: {fileID: -941434066, guid: 4f095e0df8955fc4784e16a6f03b19cb, type: 3}

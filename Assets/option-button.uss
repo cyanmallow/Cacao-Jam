@@ -26,3 +26,9 @@
     font-size: 11px;
     -unity-text-align: lower-right;
 }
+
+.drink-spot {
+    background-size: contain;          /* fit inside, keep aspect ratio */
+    background-position: center;
+    background-repeat: no-repeat;
+}
