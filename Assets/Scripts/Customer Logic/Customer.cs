@@ -15,8 +15,9 @@ public class Customer : MonoBehaviour, IInteractable
     CustomerSpawner spawner;
     NavMeshAgent agent;
     // calculate price
-    public int bonus;
-    public int baseReward;
+    private int bonus;
+    private int baseReward;
+    private DrinkOrder currentOrder;
 
     private void Awake()
     {
@@ -35,8 +36,9 @@ public class Customer : MonoBehaviour, IInteractable
         if (data.NPCSprite != null && spriteRenderer != null)
             spriteRenderer.sprite = data.NPCSprite;
 
+        currentOrder = data.possibleOrders[UnityEngine.Random.Range(0, data.possibleOrders.Length)];
         bonus = UnityEngine.Random.Range(data.minBonus, data.maxBonus + 1);
-        baseReward = UnityEngine.Random.Range(data.minBaseReward, data.maxBaseReward + 1);
+        baseReward = UnityEngine.Random.Range(currentOrder.minBaseReward, currentOrder.maxBaseReward + 1);
         Debug.Log($"Customer {data.displayName} initialized with bonus {bonus} and base reward {baseReward}");
     }
 
@@ -62,13 +64,16 @@ public class Customer : MonoBehaviour, IInteractable
     public void OnClickAction()
     {
         if (state != State.Idle) return;
+        // if player clicks on the customer while they are ordering (basically getting stuck)
+        // show the dialogue panel again
+        if (state == State.Ordering) { dialoguePanel.SetActive(true); return; }
         state = State.Talking;
         StartCoroutine(OrderRoutine());
     }
     IEnumerator OrderRoutine()
     {
         dialoguePanel.SetActive(true);
-        foreach (string line in data.orderLines)
+        foreach (string line in currentOrder.lines)
         {
             yield return Type(line); // wait for typing to finish
             yield return null; // skip a frame so the opening click isn't counted
@@ -90,7 +95,7 @@ public class Customer : MonoBehaviour, IInteractable
         dialoguePanel.SetActive(false);
 
         // calculate drink price
-        int reward = drink.CalculateReward(data, bonus, baseReward);
+        int reward = drink.CalculateReward(currentOrder, data, bonus, baseReward);
         Debug.Log($"Calculated reward: {reward}");
         Coin.Instance.AddCoins(reward);
 

@@ -8,6 +8,6 @@ public class Ingredient : ScriptableObject
 {
     public string ingredientName;
     public List<Property> ingredientProperty;
-    public int ingredientAmount;
+    public int ingredientCost;
     public Sprite ingredientSprite;
 }

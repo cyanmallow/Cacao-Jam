@@ -27,13 +27,14 @@ public class DrinkMakerMenu : MonoBehaviour
         spot2 = UIdocument.rootVisualElement.Q<VisualElement>("Spot2");
         spot3 = UIdocument.rootVisualElement.Q<VisualElement>("Spot3");
         spot4 = UIdocument.rootVisualElement.Q<VisualElement>("Spot4");
-
     }
     private DrinkMaker DrinkMaker => FindAnyObjectByType<DrinkMaker>();
     public void ShowDrinkMakerMenu()
     {
         ShowAllDrinkBases();
         ShowAllIngredients();
+        SetFinishEnabled(false);
+ 
     }
     public void ShowAllDrinkBases()
     {
@@ -43,9 +44,9 @@ public class DrinkMakerMenu : MonoBehaviour
             options.Add(new Option
             {
                 optionName = baseDrink.baseName,
+                optionCost = baseDrink.baseCost,
                 action = () => DrinkMaker.SelectBase(baseDrink),
                 optionProperty = baseDrink.baseProperty,
-                isOptionAvailable = baseDrink.baseAmount > 0,
             });
         }
         PopulateButtons.Instance.GiveBasesOptions(options, chosen => chosen.action?.Invoke());
@@ -58,10 +59,10 @@ public class DrinkMakerMenu : MonoBehaviour
             options.Add(new Option
             {
                 optionName = ingredient.ingredientName,
+                optionCost = ingredient.ingredientCost,
                 // on click, add the ingredient to the list of ingredients in the DrinkMaker script
                 action = () => DrinkMaker.AddIngredient(ingredient),
                 optionProperty = ingredient.ingredientProperty,
-                isOptionAvailable = ingredient.ingredientAmount > 0,
             });
         }
         PopulateButtons.Instance.GiveIngredientsOptions(options, chosen => chosen.action?.Invoke());
@@ -84,4 +85,6 @@ public class DrinkMakerMenu : MonoBehaviour
         spot3.style.backgroundImage = ingredients.Count > 1 ? new StyleBackground(ingredients[1].ingredientSprite) : null;
         spot4.style.backgroundImage = ingredients.Count > 2 ? new StyleBackground(ingredients[2].ingredientSprite) : null;
     }
+    public void SetFinishEnabled(bool enabled) => PopulateButtons.Instance.SetFinishEnabled(enabled);
+
 }

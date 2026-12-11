@@ -37,4 +37,8 @@ public class Coin : MonoBehaviour
         // Update the coin UI here
         moneyUI.text = totalCoins.ToString();
     }
+    public int GetCurrentCoin()
+    {
+        return totalCoins;
+    }
 }

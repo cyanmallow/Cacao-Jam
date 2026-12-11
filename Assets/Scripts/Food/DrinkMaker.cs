@@ -14,7 +14,6 @@ public class DrinkMaker : MonoBehaviour
     {
         Instance = this;
     }
-
     // update the counter table to show the selected items in another script,
     // and then when the player clicks finish, check if the selected base and added ingredients match the customer's order
     public void SelectBase(BaseDrink baseDrink)
@@ -36,12 +35,10 @@ public class DrinkMaker : MonoBehaviour
 
     private void Refresh()
     {
-        // add a label to the counter table to show the selected base and ingredients
-        // update buttons too
-        // TODO later when i finalized the buttons design
         Debug.Log($"Current selection: Base - {selectedBase?.baseName ?? "None"}, Ingredients - {string.Join(", ", addedIngredients.ConvertAll(i => i.ingredientName))}");
         DrinkMakerMenu.Instance.DisplayBaseChosen(selectedBase);
         DrinkMakerMenu.Instance.DisplayIngredientsChosen(addedIngredients);
+        DrinkMakerMenu.Instance.SetFinishEnabled(selectedBase != null);
     }
 
     public void Clear()
@@ -50,12 +47,13 @@ public class DrinkMaker : MonoBehaviour
         addedIngredients.Clear();
         Refresh();
     }
-    public void Serve()
+    public bool Serve()
     {
-        if (selectedBase == null) return;  // no base selected, cannot serve
+        if (selectedBase == null) return false;  // no base selected, cannot serve
         var drink = new Drink(selectedBase, new List<Ingredient>(addedIngredients));
         spawner.ServeCurrent(drink);
         Clear();
+        return true;
     }
     public List<Ingredient> GetIngredientsChosen()
     {

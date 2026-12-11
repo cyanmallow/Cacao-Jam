@@ -53,11 +53,18 @@ public class PopulateButtons : MonoBehaviour
         {
             // Create a button
             // invoke the action when the button is clicked
-            var button = new Button(() => option.action?.Invoke()) { text = option.optionName };
+            var button = new Button(() => option.action?.Invoke()) { 
+                text = option.optionName };
 
             button.AddToClassList("seed-button"); // used seed button's styling to test
-            container.Add(button);
-            button.SetEnabled(option.isOptionAvailable && !option.isSelected);
+
+            var optionProperty = new Label(option.optionProperty.ToString());
+            optionProperty.pickingMode = PickingMode.Ignore;
+
+            var optionCost = new Label($"Cost: {option.optionCost}");
+            button.Add(optionProperty);
+            button.Add(optionCost);
+
             container.Add(button);
         }
     }
@@ -71,6 +78,13 @@ public class PopulateButtons : MonoBehaviour
     }
     public void FinishButtonClicked()
     {
+        // if the player has not selected a base, do not allow them to finish the drink
+        if (!DrinkMaker.Serve())
+        {
+            Debug.Log("Cannot finish drink without selecting a base.");
+            return;
+        }
+
         HidePanel();
         // finish drink logic
         DrinkMaker.Serve();
@@ -85,5 +99,5 @@ public class PopulateButtons : MonoBehaviour
             propertiesContainer.Add(label);
         }
     }
-
+    public void SetFinishEnabled(bool enabled) => finishButton.SetEnabled(enabled);
 }
