@@ -1,34 +1,43 @@
 .option-button {
-    flex-direction: row;               /* name left, column right */
+    flex-direction: row;
     justify-content: space-between;
     align-items: stretch;
     min-height: 60px;
+    -unity-font-definition: url("project://database/Assets/Sprites/svg/gotham-book.otf?fileID=12800000&guid=d8f8da6b33ae7064482f66f4633cd2f9&type=3#gotham-book");
 }
 
 .option-name {
-    align-self: center;                /* vertically centered on the left */
+    align-self: center;
     -unity-font-style: bold;
     -unity-text-align: middle-left;
+    -unity-font-definition: url("project://database/Assets/Sprites/svg/gotham-book.otf?fileID=12800000&guid=d8f8da6b33ae7064482f66f4633cd2f9&type=3#gotham-book");
+    font-size: 24px;
+    flex-wrap: wrap;
+    white-space: normal;
 }
 
 .option-right {
     flex-direction: column;
-    justify-content: space-between;    /* props at top, cost at bottom */
+    justify-content: space-between;
     align-items: flex-end;
+    -unity-font-definition: url("project://database/Assets/Sprites/svg/gotham-book.otf?fileID=12800000&guid=d8f8da6b33ae7064482f66f4633cd2f9&type=3#gotham-book");
 }
 
 .option-props {
-    font-size: 10px;
+    font-size: 16px;
     -unity-text-align: upper-right;
+    -unity-font-definition: url("project://database/Assets/Sprites/svg/gotham-book.otf?fileID=12800000&guid=d8f8da6b33ae7064482f66f4633cd2f9&type=3#gotham-book");
 }
 
 .option-cost {
-    font-size: 11px;
+    font-size: 16px;
     -unity-text-align: lower-right;
+    -unity-font-definition: url("project://database/Assets/Sprites/svg/gotham-book.otf?fileID=12800000&guid=d8f8da6b33ae7064482f66f4633cd2f9&type=3#gotham-book");
 }
 
 .drink-spot {
-    background-size: contain;          /* fit inside, keep aspect ratio */
+    background-size: contain;
     background-position: center;
     background-repeat: no-repeat;
+    -unity-font-definition: url("project://database/Assets/Sprites/svg/gotham-book.otf?fileID=12800000&guid=d8f8da6b33ae7064482f66f4633cd2f9&type=3#gotham-book");
 }

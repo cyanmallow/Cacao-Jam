@@ -9,9 +9,12 @@
     min-height: 52px;
     margin: 0 0 6px 0;
     padding: 6px 14px;
-    background-color: rgba(192, 179, 236, 0.85);
+    background-color: rgba(0, 0, 0, 0.22);
     border-width: 0;
     border-radius: 8px;
     cursor: initial;
     font-size: 24px;
+    -unity-font-definition: url("project://database/Assets/Sprites/svg/gotham-book.otf?fileID=12800000&guid=d8f8da6b33ae7064482f66f4633cd2f9&type=3#gotham-book");
+    -unity-background-image-tint-color: rgba(0, 255, 61, 0);
+    background-image: url("project://database/Assets/Sprites/svg/02-button-secondary.svg?fileID=7388822144124034973&guid=dd92d71844f81eb4083db1fbf49aef11&type=3#02-button-secondary");
 }
