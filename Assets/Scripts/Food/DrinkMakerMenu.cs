@@ -47,6 +47,9 @@ public class DrinkMakerMenu : MonoBehaviour
         spot4.style.backgroundPositionX = new BackgroundPosition(BackgroundPositionKeyword.Center);
         spot4.style.backgroundPositionY = new BackgroundPosition(BackgroundPositionKeyword.Center);
         spot4.style.backgroundRepeat = new BackgroundRepeat(Repeat.NoRepeat, Repeat.NoRepeat);
+
+        // make it not click-through-able
+        UIdocument.rootVisualElement.pickingMode = PickingMode.Position;
     }
     private DrinkMaker DrinkMaker => FindAnyObjectByType<DrinkMaker>();
     public void ShowDrinkMakerMenu()

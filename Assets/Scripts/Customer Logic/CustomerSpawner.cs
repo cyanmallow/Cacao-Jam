@@ -39,7 +39,7 @@ public class CustomerSpawner : MonoBehaviour
         var data = PickRandomCustomerData();
         Debug.Log("Spawning: " + data.name);
         var c = Instantiate(prefab, door.position, door.rotation);
-        c.Init(this, data, dialoguePanel, dialogueText);
+        c.Init(this, data);
         atCounter = c;
         c.GoTo(counterPoint.position, c.ArrivedAtCounter);
         // c is the local variable name for the spawned customer instance

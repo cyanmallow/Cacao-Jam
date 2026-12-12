@@ -1,0 +1,5 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:VisualElement name="DialoguePanel" style="flex-grow: 1; position: absolute; padding-top: 12px; padding-right: 12px; padding-bottom: 12px; padding-left: 12px; left: 40%; top: 40%; right: 40%; height: auto; flex-wrap: wrap; background-image: url(&quot;project://database/Assets/Sprites/svg/16-tooltip.svg?fileID=7388822144124034973&amp;guid=0a718411f787e294589a64d076241f99&amp;type=3#16-tooltip&quot;); background-color: rgba(0, 0, 0, 0); flex-shrink: 0; max-height: 100%;">
+        <ui:Label text="Label" name="DialogueText" style="color: rgb(255, 255, 255); -unity-font-definition: url(&quot;project://database/Assets/Sprites/svg/gotham-book.otf?fileID=12800000&amp;guid=d8f8da6b33ae7064482f66f4633cd2f9&amp;type=3#gotham-book&quot;); font-size: 24px; white-space: normal;" />
+    </ui:VisualElement>
+</ui:UXML>

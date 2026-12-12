@@ -1,16 +1,20 @@
 using UnityEngine;
+using UnityEngine.UIElements;
 
 public class Coin : MonoBehaviour
 {
     public static Coin Instance { get; private set; }
     public int totalCoins = 0;
-    [SerializeField] private TMPro.TextMeshProUGUI moneyUI;
+    [SerializeField] UIDocument uiDocument;
+    Label coinText;
     private void Awake()
     {
         Instance = this;
     }
     private void Start()
     {
+        coinText = uiDocument.rootVisualElement.Q<Label>("MoneyLabel");
+        if (coinText == null) Debug.LogError("MoneyLabel not found in the UIDocument");
         UpdateCoinUI();
     }
     public void AddCoins(int amount)
@@ -28,10 +32,6 @@ public class Coin : MonoBehaviour
     public void UpdateCoinUI()
     {
         // Update the coin UI here
-        moneyUI.text = totalCoins.ToString();
-    }
-    public int GetCurrentCoin()
-    {
-        return totalCoins;
+        if (coinText != null) coinText.text = totalCoins.ToString();
     }
 }

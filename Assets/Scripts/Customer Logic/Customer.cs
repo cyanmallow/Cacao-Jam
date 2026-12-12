@@ -7,8 +7,6 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(NavMeshAgent))]
 public class Customer : MonoBehaviour, IInteractable
 {
-    [SerializeField] GameObject dialoguePanel;
-    [SerializeField] TMPro.TMP_Text dialogueText;
     enum State { Walking, Idle, Talking, Ordering, Done }
     State state = State.Walking;
     [SerializeField] float sittingTime = 20f;
@@ -24,13 +22,10 @@ public class Customer : MonoBehaviour, IInteractable
         agent = GetComponent<NavMeshAgent>();
     }
     CustomerData data;
-    public void Init(CustomerSpawner spawner, CustomerData data,
-                 GameObject dialoguePanel, TMPro.TMP_Text dialogueText)
+    public void Init(CustomerSpawner spawner, CustomerData data)
     {
         this.spawner = spawner;
         this.data = data;
-        this.dialoguePanel = dialoguePanel;
-        this.dialogueText = dialogueText;
 
         var spriteRenderer = GetComponentInChildren<SpriteRenderer>();
         if (data.NPCSprite != null && spriteRenderer != null)
@@ -63,26 +58,29 @@ public class Customer : MonoBehaviour, IInteractable
     // ordering logic
     public void OnClickAction()
     {
+        if (state == State.Ordering) { DialogueUI.Instance.Show(); return; }
+
         if (state != State.Idle) return;
         // if player clicks on the customer while they are ordering (basically getting stuck)
         // show the dialogue panel again
-        if (state == State.Ordering) { dialoguePanel.SetActive(true); return; }
         state = State.Talking;
         StartCoroutine(OrderRoutine());
     }
     IEnumerator OrderRoutine()
     {
-        dialoguePanel.SetActive(true);
+        DialogueUI.Instance.Show();
         foreach (string line in currentOrder.lines)
         {
-            yield return Type(line); // wait for typing to finish
+            yield return DialogueUI.Instance.Type(line); // wait for typing to finish
             yield return null; // skip a frame so the opening click isn't counted
             yield return new WaitUntil(() => Mouse.current.leftButton.wasPressedThisFrame);
         }
         // after the last line, wait for a click to close the panel and show the drink options
-        dialoguePanel.SetActive(false);
-        DrinkMakerMenu.Instance.ShowDrinkMakerMenu();
+
+        DialogueUI.Instance.Hide();
         state = State.Ordering;
+
+        DrinkMakerMenu.Instance.ShowDrinkMakerMenu();
     }
 
     // sitting logic
@@ -90,9 +88,13 @@ public class Customer : MonoBehaviour, IInteractable
     // so we pass it in from the spawner
     public void FinishOrder(Drink drink)
     {
-        if (state != State.Ordering) return;
+        if (state != State.Ordering)
+        {
+            Debug.LogWarning($"FinishOrder ignored, state is {state}");
+            return;
+        }
         state = State.Done;
-        dialoguePanel.SetActive(false);
+        DialogueUI.Instance.Hide();
         // spend coins
         int spent = drink.GetTotalCost();
         Coin.Instance.SpendCoins(spent);
@@ -118,16 +120,4 @@ public class Customer : MonoBehaviour, IInteractable
     {
         GoTo(spawner.Door.position, () => Destroy(gameObject));
     }
-
-    // make typewriter effect
-    IEnumerator Type(string line)
-    {
-        dialogueText.text = "";
-        foreach (char c in line)
-        {
-            dialogueText.text += c;
-            yield return new WaitForSeconds(0.03f);
-        }
-    }
-
 }
