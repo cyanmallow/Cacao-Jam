@@ -52,11 +52,22 @@ public class CharacterSpriteController : MonoBehaviour
         }
     }
 
-    public void Show(string characterName, bool visible)
+    public void Show(string characterName)
     {
         if (lookup.TryGetValue(characterName, out var character))
         {
-            character.image.gameObject.SetActive(visible);
+            character.image.gameObject.SetActive(true);
+        }
+        else
+        {
+            Debug.LogWarning($"Character not found: {characterName}");
+        }
+    }
+    public void Hide(string characterName)
+    {
+        if (lookup.TryGetValue(characterName, out var character))
+        {
+            character.image.gameObject.SetActive(false);
         }
     }
 }
