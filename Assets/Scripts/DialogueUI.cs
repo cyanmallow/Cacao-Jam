@@ -22,8 +22,16 @@ public class DialogueUI : MonoBehaviour
         Hide();
     }
 
-    public void Show() => panel.style.display = DisplayStyle.Flex;
-    public void Hide() => panel.style.display = DisplayStyle.None;
+    public void Show()
+    {
+        panel.style.display = DisplayStyle.Flex;
+        //TimeManager.Instance.paused = true;
+    }
+    public void Hide()
+    {
+        panel.style.display = DisplayStyle.None;
+        //TimeManager.Instance.paused = false;
+    }
 
     public IEnumerator Type(string line)
     {

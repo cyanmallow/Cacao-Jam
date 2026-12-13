@@ -2,3 +2,20 @@
 ---
 This is an example of a Yarn Spinner script. Write your dialogue here!
 ===
+title: TestSprite
+---
+<<show Player Player>>
+<<show NPC_Manual_Talk NPC>>
+<<sprite Player Player happy>>
+<<sprite NPC_Manual_Talk NPC neutral>>
+NPC: Good day!
+M: Should I spend time with A?
+NPC: See you around.
+<<hide NPC_Manual_Talk NPC>>
+<<hide Player Player>>
+===
+title: Test
+---
+NPC: Good day!
+M: Should I spend time with A?
+===

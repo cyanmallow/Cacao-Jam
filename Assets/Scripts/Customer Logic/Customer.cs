@@ -117,6 +117,9 @@ public class Customer : MonoBehaviour, IInteractable
 
         DialogueUI.Instance.Hide();
 
+        // test a conversation
+        StoryManager.Instance.StartConversation("Test");
+
         spawner.LeaveCounter();                          // free the counter only after they've spoken
         var table = spawner.GetFreeTable();
         if (table == null) { Leave(); yield break; }     // no seat: take it to go

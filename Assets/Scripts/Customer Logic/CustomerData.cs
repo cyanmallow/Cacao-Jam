@@ -5,10 +5,8 @@ public class CustomerData : ScriptableObject
 {
     public string displayName;
     // for normal customers, pick one at random
-    public bool isNamed;
-    public string storyId;
+    public string storyID;
     public Sprite NPCSprite;
-
     public Property preferredProperty;
     public int minBonus, maxBonus;          // coins per unit of wantedProperty
     public DrinkOrder[] possibleOrders;  // for random selection of orders, drag in 3-4

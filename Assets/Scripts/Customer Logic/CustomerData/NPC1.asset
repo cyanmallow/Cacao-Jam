@@ -30,3 +30,5 @@ MonoBehaviour:
     requiredBase: {fileID: 11400000, guid: 63d002f29a8cc2a478b47bb5d54ddbcf, type: 2}
     minBaseReward: 2
     maxBaseReward: 5
+  wrongOrderDialogue: That's not what I asked for...
+  correctOrderDialogue: Thank you.
