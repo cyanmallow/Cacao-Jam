@@ -5,6 +5,7 @@ public class Drink
 {
     public BaseDrink baseDrink;
     public List<Ingredient> ingredients;
+    public bool baseMatchesOrder;  // whether this drink matches the customer's order
 
     public Dictionary<Property, int> properties = new Dictionary<Property, int>();
 
@@ -63,7 +64,7 @@ public class Drink
     public int CalculateReward(DrinkOrder order, CustomerData customer, int bonus, int baseReward)
     {
         properties.TryGetValue(customer.preferredProperty, out int amount);
-        bool baseMatches = order.requiredBase == null || baseDrink == order.requiredBase;
+        baseMatchesOrder = order.requiredBase == null || baseDrink == order.requiredBase;
 
         int ingredientValue = 0;
         foreach (var ing in ingredients)
@@ -72,11 +73,11 @@ public class Drink
                 ingredientValue += ing.ingredientSellPrice;
         }
 
-        int paidBase = baseMatches ? (baseDrink.baseSellPrice + baseReward) : 0;
-        int paidBonus = baseMatches ? bonus : 1;     // wrong base: flat 1 per matching property
+        int paidBase = baseMatchesOrder ? (baseDrink.baseSellPrice + baseReward) : 0;
+        int paidBonus = baseMatchesOrder ? bonus : 1;     // wrong base: flat 1 per matching property
         int total = paidBase + ingredientValue + paidBonus * amount;
 
-        Debug.Log($"Property: {customer.preferredProperty}, amount: {amount}, base ok: {baseMatches}, " +
+        Debug.Log($"Property: {customer.preferredProperty}, amount: {amount}, base ok: {baseMatchesOrder}, " +
                   $"base: {paidBase}, ingredients: {ingredientValue}, bonus: {paidBonus}, total: {total}");
 
         return Mathf.Max(1, total);

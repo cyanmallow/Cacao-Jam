@@ -12,6 +12,7 @@ public class CustomerData : ScriptableObject
     public Property preferredProperty;
     public int minBonus, maxBonus;          // coins per unit of wantedProperty
     public DrinkOrder[] possibleOrders;  // for random selection of orders, drag in 3-4
-
+    public string wrongOrderDialogue;
+    public string correctOrderDialogue;
 
 }

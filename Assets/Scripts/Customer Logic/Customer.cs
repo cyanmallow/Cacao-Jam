@@ -95,19 +95,31 @@ public class Customer : MonoBehaviour, IInteractable
         }
         state = State.Done;
         DialogueUI.Instance.Hide();
-        // spend coins
+
         int spent = drink.GetTotalCost();
         Coin.Instance.SpendCoins(spent);
 
-        // calculate drink price
         int reward = drink.CalculateReward(currentOrder, data, bonus, baseReward);
-        Debug.Log($"Calculated reward: {reward}");
         Coin.Instance.AddCoins(reward);
         NotifyUILogic.Instance.DisplayNotification($"Spent {spent} coins and earned {reward} coins!");
 
-        spawner.LeaveCounter();
+        StartCoroutine(ReactionRoutine(drink.baseMatchesOrder));
+    }
+
+    IEnumerator ReactionRoutine(bool correct)
+    {
+        DialogueUI.Instance.Show();
+        string line = correct ? data.correctOrderDialogue : data.wrongOrderDialogue;
+
+        yield return DialogueUI.Instance.Type(line);    // wait for typing to finish
+        yield return null;                               // so the Serve click isn't counted
+        yield return new WaitUntil(() => Mouse.current.leftButton.wasPressedThisFrame);
+
+        DialogueUI.Instance.Hide();
+
+        spawner.LeaveCounter();                          // free the counter only after they've spoken
         var table = spawner.GetFreeTable();
-        if (table == null) { Leave(); return; }          // no seat: take it to go
+        if (table == null) { Leave(); yield break; }     // no seat: take it to go
         GoTo(table.seat.position, () => StartCoroutine(Sit(table)));
     }
     IEnumerator Sit(Table table)
