@@ -117,8 +117,19 @@ public class Customer : MonoBehaviour, IInteractable
 
         DialogueUI.Instance.Hide();
 
-        // test a conversation
-        StoryManager.Instance.StartConversation("TestSprite");
+        // check trustLevel and start a conversation
+        if (correct && data.isStoryCustomer)
+        {
+            data.trust += 5; // increase trust level for correct order
+            Debug.Log($"Customer {data.displayName} trust level increased to {data.trust}");
+        }
+        
+        if (data.trust > 9 && data.isStoryCustomer && data.storyLevel < 3)
+        {
+            data.storyLevel++; // increase story level after conversation
+            StoryManager.Instance.StartConversation(data.displayName.ToString() + data.storyLevel.ToString());
+            data.trust = 0; // reset trust level after conversation
+        }
 
         spawner.LeaveCounter();                          // free the counter only after they've spoken
         var table = spawner.GetFreeTable();

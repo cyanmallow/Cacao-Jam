@@ -15,7 +15,7 @@ public class TimeManager : MonoBehaviour
     // loop the day between 8pm-24pm
     [SerializeField] float startHour = 20f;   // 8pm
     [SerializeField] float endHour = 24f;     // 0am
-    [SerializeField] float dayDurationInSeconds = 120f; // Duration of a day
+    [SerializeField] float dayDurationInSeconds = 120f; // irl duration of a day
     public bool paused;
     public static event Action OnNewDay;
 

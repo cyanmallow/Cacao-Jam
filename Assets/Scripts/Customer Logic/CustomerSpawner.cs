@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class CustomerSpawner : MonoBehaviour
@@ -16,6 +17,21 @@ public class CustomerSpawner : MonoBehaviour
     Customer atCounter;
     [SerializeField] CustomerData[] normalCustomers;
     [SerializeField] CustomerData[] namedCustomers;
+    readonly HashSet<CustomerData> appearedToday = new HashSet<CustomerData>();
+
+    private void OnEnable()
+    {
+        TimeManager.OnNewDay += ResetDailyCustomers;
+    }
+    private void OnDisable()
+    {
+        TimeManager.OnNewDay -= ResetDailyCustomers;
+    }
+    private void ResetDailyCustomers()
+    {
+        appearedToday.Clear();
+    }
+
     IEnumerator Start()
     {
         while (true)
@@ -28,10 +44,16 @@ public class CustomerSpawner : MonoBehaviour
     }
     CustomerData PickRandomCustomerData()
     {
-        // 30% chance to spawn a named customer
-        // otherwise pick a random one
-        if (namedCustomers.Length > 0 && Random.value < 0.3f)
-            return namedCustomers[Random.Range(0, namedCustomers.Length)];
+        // 30% chance to spawn a named customer otherwise pick a random one
+        if (Random.value < 0.3f)
+        {
+            var availableCustomers = new List<CustomerData>();
+            foreach (var c in namedCustomers)
+                if (!appearedToday.Contains(c))
+                    availableCustomers.Add(c);
+            if (availableCustomers.Count > 0)
+                return availableCustomers[Random.Range(0, availableCustomers.Count)];
+        }
         return normalCustomers[Random.Range(0, normalCustomers.Length)];
     }
     void Spawn()
