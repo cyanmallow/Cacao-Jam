@@ -20,7 +20,8 @@ public class Coin : MonoBehaviour
     public void AddCoins(int amount)
     {
         totalCoins += amount;
-        Debug.Log("Total Coins: " + totalCoins);
+        if (MusicManager.Instance != null)
+            MusicManager.Instance.PlaySFX(MusicManager.Instance.coinSound);
         UpdateCoinUI();
     }
     public void SpendCoins(int amount)

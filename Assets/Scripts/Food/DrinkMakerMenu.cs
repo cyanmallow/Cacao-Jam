@@ -93,6 +93,8 @@ public class DrinkMakerMenu : MonoBehaviour
     public void FinishDrink()
     {
         DrinkMaker.Serve();
+        MusicManager.Instance.PlaySFX(MusicManager.Instance.waterSound);
+
     }
     public void DisplayDrinkProperties(List<Property> properties)
     {

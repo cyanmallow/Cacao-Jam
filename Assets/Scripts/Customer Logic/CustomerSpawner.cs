@@ -74,6 +74,8 @@ public class CustomerSpawner : MonoBehaviour
     public void ServeCurrent(Drink drink)
     {
         if (atCounter == null) return;
+        MusicManager.Instance.PlaySFX(MusicManager.Instance.waterSound);
+
         atCounter.FinishOrder(drink);
     }
     public void LeaveCounter()

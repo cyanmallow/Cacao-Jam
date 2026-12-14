@@ -5,7 +5,6 @@ using UnityEngine.UIElements;
 public class MainMenu : MonoBehaviour
 {
     private UIDocument uIdocument;
-    private VisualElement deathScreen;
     private Button startButton;
     private Button quitButton;
 
@@ -17,17 +16,16 @@ public class MainMenu : MonoBehaviour
         startButton.clicked += OnStartButtonClicked;
 
         quitButton = uIdocument.rootVisualElement.Q<Button>("QuitButton");
-        quitButton.clicked += OpenMainMenu;
+        quitButton.clicked += QuitGame;
 
-        deathScreen.style.display = DisplayStyle.None;
     }
 
     private void OnStartButtonClicked()
     {
         UnityEngine.SceneManagement.SceneManager.LoadScene(1); 
     }
-    private void OpenMainMenu()
+    private void QuitGame()
     {
-        UnityEngine.SceneManagement.SceneManager.LoadScene(0);
+        Application.Quit();
     }
 }
