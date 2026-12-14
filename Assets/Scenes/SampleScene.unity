@@ -4000,7 +4000,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   allIngredients:
   - {fileID: 11400000, guid: 854fc1ed4ccc3774f9f270b24e19fb41, type: 2}
-  - {fileID: 11400000, guid: 36f5c3e1c0ffe6e44ad2d7d61a5ff35e, type: 2}
   - {fileID: 11400000, guid: e9ed6e946f8c0cb42858d69ef4842ccd, type: 2}
   - {fileID: 11400000, guid: 67f71cc0722377f409d3623d223d2c2f, type: 2}
   - {fileID: 11400000, guid: 03c557e43dea48e40942bf01db976a6e, type: 2}

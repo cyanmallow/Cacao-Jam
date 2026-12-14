@@ -68,11 +68,9 @@ public class RaycastCursorController : MonoBehaviour
         Ray ray = Camera.main.ScreenPointToRay(mousePos);
         if (Physics.Raycast(ray, out RaycastHit hit, Mathf.Infinity))
         {
-            Debug.Log("Hit: " + hit.collider.name);
             var interactable = hit.collider.GetComponent<IInteractable>();
             if (interactable != null)
             {
-                Debug.DrawRay(ray.origin, ray.direction * hit.distance, Color.yellow); newSelectionTransform = hit.transform;
                 if (!isCursorInteractive)
                 {
                     //InteractiveCursorTexture();

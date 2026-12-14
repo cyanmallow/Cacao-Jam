@@ -1,0 +1,30 @@
+.instr-overlay {
+    position: absolute;
+    left: 0; right: 0; top: 0; bottom: 0;
+    background-color: rgba(0, 0, 0, 0.65);
+    align-items: center;
+    justify-content: center;
+}
+.instr-panel {
+    width: 480px;
+    padding: 24px;
+    background-color: rgb(250, 242, 228);
+    border-radius: 16px;
+}
+.instr-title {
+    font-size: 26px;
+    -unity-font-style: bold;
+    color: rgb(60, 50, 40);
+    margin-bottom: 12px;
+}
+.instr-body {
+    font-size: 16px;
+    color: rgb(60, 50, 40);
+    white-space: normal;
+    margin-bottom: 16px;
+}
+.instr-help {
+    position: absolute;
+    right: 16px; top: 16px;
+    width: 40px; height: 40px;
+}

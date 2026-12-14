@@ -16,4 +16,4 @@ MonoBehaviour:
   ingredientProperty: 0200000000000000
   ingredientCost: 4
   ingredientSellPrice: 5
-  ingredientSprite: {fileID: 1007056409, guid: 4f095e0df8955fc4784e16a6f03b19cb, type: 3}
+  ingredientSprite: {fileID: 2144195518, guid: 9420c40c41ef25145966731759984b32, type: 3}

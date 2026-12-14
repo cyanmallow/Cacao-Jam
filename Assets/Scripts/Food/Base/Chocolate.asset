@@ -16,4 +16,4 @@ MonoBehaviour:
   baseProperty: 00000000
   baseCost: 10
   baseSellPrice: 12
-  baseSprite: {fileID: 1591805698, guid: 4f095e0df8955fc4784e16a6f03b19cb, type: 3}
+  baseSprite: {fileID: -1043335280, guid: af9ffd58b0d85824b8e0059eb8a0b0c9, type: 3}
