@@ -322,7 +322,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8667d1f7bf8c3a84f982ab4e06c4ac50, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Customer
-  sittingTime: 20
+  sittingTime: 40
 --- !u!136 &4668930530169974517
 CapsuleCollider:
   m_ObjectHideFlags: 0

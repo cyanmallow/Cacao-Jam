@@ -112,5 +112,5 @@ public class DrinkMakerMenu : MonoBehaviour
         spot4.style.backgroundImage = ingredients.Count > 2 ? new StyleBackground(ingredients[2].ingredientSprite) : null;
     }
     public void SetFinishEnabled(bool enabled) => PopulateButtons.Instance.SetFinishEnabled(enabled);
-
+    public void HideDrinkMakerMenu() => PopulateButtons.Instance.HidePanel();
 }

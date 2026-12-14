@@ -14,17 +14,26 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CustomerData
   displayName: Classmate
   storyLevel: 0
-  trust: 5
-  NPCSprite: {fileID: 0}
+  trust: 0
   preferredProperty: 0
   minBonus: 3
   maxBonus: 6
   possibleOrders:
   - lines:
-    - Chocolate
+    - I'm feeling like something sweet today... One hot chocolate, please!
     requiredBase: {fileID: 11400000, guid: f39c4a5f285344b40be76d49d7fb3c07, type: 2}
     minBaseReward: 2
     maxBaseReward: 4
-  wrongOrderDialogue: Uhhh...
-  correctOrderDialogue: Many thanks!
+  - lines:
+    - Bosses, I want coffee! But make it sweet!
+    requiredBase: {fileID: 11400000, guid: 63d002f29a8cc2a478b47bb5d54ddbcf, type: 2}
+    minBaseReward: 2
+    maxBaseReward: 4
+  - lines:
+    - One glass of milk, please!
+    requiredBase: {fileID: 11400000, guid: 21d8967a46cef4b4a9c01b59b1bf2bec, type: 2}
+    minBaseReward: 2
+    maxBaseReward: 4
+  wrongOrderDialogue: That's totally not it!
+  correctOrderDialogue: Thanks!
   isStoryCustomer: 1

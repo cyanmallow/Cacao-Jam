@@ -1,7 +1,8 @@
 using System;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
-
+using System.Collections;
 public class MainMenu : MonoBehaviour
 {
     private UIDocument uIdocument;
@@ -22,10 +23,16 @@ public class MainMenu : MonoBehaviour
 
     private void OnStartButtonClicked()
     {
-        UnityEngine.SceneManagement.SceneManager.LoadScene(1); 
+        ScreenFader.Instance.FadeThrough(() => SceneManager.LoadScene(1), 0.8f, 0.5f);
+        //SceneManager.LoadScene(1);
     }
     private void QuitGame()
     {
         Application.Quit();
     }
+    //IEnumerator LoadGame()
+    //{
+    //    yield return ScreenFader.Instance.FadeToBlack(0.8f);
+    //    SceneManager.LoadScene(1);
+    //}
 }

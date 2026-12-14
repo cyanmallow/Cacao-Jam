@@ -62,19 +62,19 @@ public class RaycastCursorController : MonoBehaviour
     private void FindInteractable()
     {
         newSelectionTransform = null;
-        // change below to raycast from the mouse position to the world
-        // and check if it hits an interactable
+
         Vector2 mousePos = Mouse.current.position.ReadValue();
         Ray ray = Camera.main.ScreenPointToRay(mousePos);
+
         if (Physics.Raycast(ray, out RaycastHit hit, Mathf.Infinity))
         {
             var interactable = hit.collider.GetComponent<IInteractable>();
             if (interactable != null)
             {
+                newSelectionTransform = hit.collider.transform; // <-- the missing line
                 if (!isCursorInteractive)
                 {
-                    //InteractiveCursorTexture();
-                    DefaultCursorTexture();
+                    InteractiveCursorTexture();
                 }
             }
         }

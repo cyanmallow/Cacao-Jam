@@ -16,7 +16,7 @@ public class Customer : MonoBehaviour, IInteractable
     private int bonus;
     private int baseReward;
     private DrinkOrder currentOrder;
-
+    Table myTable;
     private void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
@@ -58,6 +58,7 @@ public class Customer : MonoBehaviour, IInteractable
     // ordering logic
     public void OnClickAction()
     {
+        if (TimeManager.Instance != null && TimeManager.Instance.IsTransitioning) return;
         if (state == State.Ordering) { DialogueUI.Instance.Show(); return; }
 
         if (state != State.Idle) return;
@@ -134,16 +135,27 @@ public class Customer : MonoBehaviour, IInteractable
         spawner.LeaveCounter();                          // free the counter only after they've spoken
         var table = spawner.GetFreeTable();
         if (table == null) { Leave(); yield break; }     // no seat: take it to go
+        myTable = table;
         GoTo(table.seat.position, () => StartCoroutine(Sit(table)));
     }
     IEnumerator Sit(Table table)
     {
         yield return new WaitForSeconds(sittingTime);
         table.occupied = false;
+        myTable = null;
         Leave();
     }
     private void Leave()
     {
         GoTo(spawner.Door.position, () => Destroy(gameObject));
     }
+    void OnDestroy() => spawner?.Unregister(this);
+
+    public void Dismiss()
+    {
+        StopAllCoroutines();        // kills OrderRoutine, ReactionRoutine, Walk, Sit
+        if (myTable != null) { myTable.occupied = false; myTable = null; }
+        Destroy(gameObject);
+    }
+    public void HideDrinkMakerMenu() => PopulateButtons.Instance.HidePanel();
 }

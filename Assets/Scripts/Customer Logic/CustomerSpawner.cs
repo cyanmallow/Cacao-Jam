@@ -14,14 +14,19 @@ public class CustomerSpawner : MonoBehaviour
     [SerializeField] CustomerData[] normalCustomers;
     [SerializeField] CustomerData[] namedCustomers;
     readonly HashSet<CustomerData> appearedToday = new HashSet<CustomerData>();
-
+    readonly List<Customer> active = new();
+    bool spawning = true;
     private void OnEnable()
     {
         TimeManager.OnNewDay += ResetDailyCustomers;
+        TimeManager.OnDayEnding += StopSpawning;
+        TimeManager.OnNewDay += ResetForNewDay;
     }
     private void OnDisable()
     {
         TimeManager.OnNewDay -= ResetDailyCustomers;
+        TimeManager.OnDayEnding -= StopSpawning;
+        TimeManager.OnNewDay -= ResetForNewDay;
     }
     private void ResetDailyCustomers()
     {
@@ -32,9 +37,12 @@ public class CustomerSpawner : MonoBehaviour
     {
         while (true)
         {
-            // only spawn if the counter spot is free, otherwise retry shortly
-            if (atCounter == null) Spawn();
-            else { yield return new WaitForSeconds(5f); continue; }
+            if (!spawning || atCounter != null)
+            {
+                yield return new WaitForSeconds(1f);
+                continue;
+            }
+            Spawn();
             yield return new WaitForSeconds(interval);
         }
     }
@@ -90,4 +98,22 @@ public class CustomerSpawner : MonoBehaviour
     {
         return atCounter;
     }
+    void StopSpawning() => spawning = false;
+
+    void ResetForNewDay()      // runs while the screen is black
+    {
+        foreach (var c in active.ToArray()) c.Dismiss();
+        active.Clear();
+        atCounter = null;
+        foreach (var t in tables) t.occupied = false;
+        appearedToday.Clear();                      // from the named-customer fix
+
+        DialogueUI.Instance.Hide();
+        DrinkMakerMenu.Instance.HideDrinkMakerMenu();
+        DrinkMaker.Instance.Clear();
+
+        spawning = true;
+    }
+
+    public void Unregister(Customer c) => active.Remove(c);
 }

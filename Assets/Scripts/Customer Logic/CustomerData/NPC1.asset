@@ -13,10 +13,9 @@ MonoBehaviour:
   m_Name: NPC1
   m_EditorClassIdentifier: Assembly-CSharp::CustomerData
   displayName: Customer
-  isNamed: 0
-  storyId: 
-  NPCSprite: {fileID: 0}
-  preferredProperty: 0
+  storyLevel: 0
+  trust: 0
+  preferredProperty: 1
   minBonus: 2
   maxBonus: 3
   possibleOrders:
@@ -29,6 +28,7 @@ MonoBehaviour:
     - Can I have a hot coffee, please?
     requiredBase: {fileID: 11400000, guid: 63d002f29a8cc2a478b47bb5d54ddbcf, type: 2}
     minBaseReward: 2
-    maxBaseReward: 5
+    maxBaseReward: 3
   wrongOrderDialogue: That's not what I asked for...
   correctOrderDialogue: Thank you.
+  isStoryCustomer: 0

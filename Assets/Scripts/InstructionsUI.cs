@@ -25,7 +25,6 @@ public class InstructionsUI : MonoBehaviour
         root.Q<Label>("InstructionsText").text = instructions;
 
         root.Q<Button>("InstructionsClose").clicked += Close;
-        root.Q<Button>("HelpButton").clicked += Open;
 
         bool seen = PlayerPrefs.GetInt(SeenKey, 0) == 1;
         if (alwaysShow || !seen) Open();
@@ -44,6 +43,8 @@ public class InstructionsUI : MonoBehaviour
         Time.timeScale = 1f;
         PlayerPrefs.SetInt(SeenKey, 1);
         PlayerPrefs.Save();
+        // after instructions, play the beginning dialogue 'MovingIn'
+        StoryManager.Instance?.StartConversation("MovingIn");
     }
 
     [ContextMenu("Reset first-time flag")]
