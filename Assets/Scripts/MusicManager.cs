@@ -1,6 +1,13 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
+[System.Serializable]
+public struct SceneMusic
+{
+    public int sceneIndex;
+    public AudioClip clip;
+}
 public class MusicManager : MonoBehaviour
 {
     public static MusicManager Instance { get; private set; }
@@ -15,6 +22,23 @@ public class MusicManager : MonoBehaviour
     public float MusicVolume => musicVolume;
     public float SfxVolume => sfxVolume;
     public void SetSfxVolume(float v) => sfxVolume = Mathf.Clamp01(v);
+
+    [SerializeField] SceneMusic[] sceneMusic;
+
+    void OnEnable() => SceneManager.sceneLoaded += OnSceneLoaded;
+    void OnDisable() => SceneManager.sceneLoaded -= OnSceneLoaded;
+
+    void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        foreach (var sm in sceneMusic)
+        {
+            if (sm.sceneIndex == scene.buildIndex)
+            {
+                Play(sm.clip);          // does nothing if it's already the playing track
+                return;
+            }
+        }
+    }
 
     AudioSource a, b, sfx;      // two sources so tracks can crossfade
     AudioSource active;
@@ -37,10 +61,10 @@ public class MusicManager : MonoBehaviour
         active = a;
     }
 
-    void Start()
-    {
-        if (defaultMusic != null) Play(defaultMusic);
-    }
+    //void Start()
+    //{
+    //    if (defaultMusic != null) Play(defaultMusic);
+    //}
 
     AudioSource NewSource(bool loop)
     {
@@ -78,9 +102,11 @@ public class MusicManager : MonoBehaviour
         if (active.isPlaying) active.volume = musicVolume;
     }
 
-    public void PlaySFX(AudioClip clip, float volume = 1f)
+    public void PlaySFX(AudioClip clip, float volume = 1f, float pitch = 1f)
     {
-        if (clip != null) sfx.PlayOneShot(clip, volume * sfxVolume);
+        if (clip == null) return;
+        sfx.pitch = pitch;
+        sfx.PlayOneShot(clip, volume * sfxVolume);
     }
 
     IEnumerator Crossfade(AudioSource from, AudioSource to)
@@ -96,4 +122,5 @@ public class MusicManager : MonoBehaviour
         if (from != null) { from.volume = 0f; from.Stop(); }
         if (to != null) to.volume = musicVolume;
     }
+
 }

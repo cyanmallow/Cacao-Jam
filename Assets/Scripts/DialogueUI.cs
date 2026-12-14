@@ -33,13 +33,29 @@ public class DialogueUI : MonoBehaviour
         //TimeManager.Instance.paused = false;
     }
 
+    [Header("Typewriter sound")]
+    [SerializeField] AudioClip typeSound;
+    [SerializeField, Range(0f, 1f)] float typeVolume = 0.4f;
+    [SerializeField] int soundEveryNChars = 2;
+    [SerializeField] Vector2 pitchRange = new Vector2(0.9f, 1.1f);
+
     public IEnumerator Type(string line)
     {
         text.text = "";
         var wait = new WaitForSeconds(charDelay);
+        int count = 0;
+
         foreach (char c in line)
         {
             text.text += c;
+
+            if (!char.IsWhiteSpace(c) && !char.IsPunctuation(c))
+            {
+                if (count % soundEveryNChars == 0 && MusicManager.Instance != null)
+                    MusicManager.Instance.PlaySFX(typeSound, typeVolume, Random.Range(pitchRange.x, pitchRange.y));
+                count++;
+            }
+
             yield return wait;
         }
     }
