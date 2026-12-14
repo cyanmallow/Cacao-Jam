@@ -68,7 +68,9 @@ public class RaycastCursorController : MonoBehaviour
         Ray ray = Camera.main.ScreenPointToRay(mousePos);
         if (Physics.Raycast(ray, out RaycastHit hit, Mathf.Infinity))
         {
-            if (hit.transform.TryGetComponent(out IInteractable interactable))
+            Debug.Log("Hit: " + hit.collider.name);
+            var interactable = hit.collider.GetComponent<IInteractable>();
+            if (interactable != null)
             {
                 Debug.DrawRay(ray.origin, ray.direction * hit.distance, Color.yellow); newSelectionTransform = hit.transform;
                 if (!isCursorInteractive)
@@ -89,13 +91,13 @@ public class RaycastCursorController : MonoBehaviour
         }
     }
 
-    //private void InteractiveCursorTexture()
-    //{
-    //    isCursorInteractive = true;
-    //    // z doesnt matter since the cursor is a 2D texture
-    //    Vector2 hotspot = new Vector2(interactiveCursorTexture.width / 2, 0);
-    //    Cursor.SetCursor(interactiveCursorTexture, hotspot, CursorMode.Auto);
-    //}
+    private void InteractiveCursorTexture()
+    {
+        isCursorInteractive = true;
+        // z doesnt matter since the cursor is a 2D texture
+        Vector2 hotspot = new Vector2(interactiveCursorTexture.width / 2, 0);
+        Cursor.SetCursor(interactiveCursorTexture, hotspot, CursorMode.Auto);
+    }
 
     private void DefaultCursorTexture()
     {

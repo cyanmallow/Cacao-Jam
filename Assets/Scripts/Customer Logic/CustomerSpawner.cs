@@ -9,10 +9,6 @@ public class CustomerSpawner : MonoBehaviour
     [SerializeField] float interval = 10f;
     [SerializeField] Table[] tables;
 
-    [Header("Shared UI")]
-    [SerializeField] GameObject dialoguePanel;
-    [SerializeField] TMPro.TMP_Text dialogueText;
-
     public Transform Door => door;
     Customer atCounter;
     [SerializeField] CustomerData[] normalCustomers;

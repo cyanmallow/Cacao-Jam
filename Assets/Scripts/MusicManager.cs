@@ -12,6 +12,9 @@ public class MusicManager : MonoBehaviour
 
     [SerializeField] public AudioClip coinSound;
     [SerializeField] public AudioClip waterSound;
+    public float MusicVolume => musicVolume;
+    public float SfxVolume => sfxVolume;
+    public void SetSfxVolume(float v) => sfxVolume = Mathf.Clamp01(v);
 
     AudioSource a, b, sfx;      // two sources so tracks can crossfade
     AudioSource active;
@@ -20,6 +23,10 @@ public class MusicManager : MonoBehaviour
     void Awake()
     {
         if (Instance != null && Instance != this) { Destroy(gameObject); return; }
+
+        musicVolume = PlayerPrefs.GetFloat("musicVol", musicVolume);
+        sfxVolume = PlayerPrefs.GetFloat("sfxVol", sfxVolume);
+
         Instance = this;
         DontDestroyOnLoad(gameObject);
 

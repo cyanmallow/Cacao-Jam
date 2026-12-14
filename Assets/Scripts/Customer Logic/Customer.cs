@@ -27,9 +27,9 @@ public class Customer : MonoBehaviour, IInteractable
         this.spawner = spawner;
         this.data = data;
 
-        var spriteRenderer = GetComponentInChildren<SpriteRenderer>();
-        if (data.NPCSprite != null && spriteRenderer != null)
-            spriteRenderer.sprite = data.NPCSprite;
+        //var spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+        //if (data.NPCSprite != null && spriteRenderer != null)
+        //    spriteRenderer.sprite = data.NPCSprite;
 
         currentOrder = data.possibleOrders[UnityEngine.Random.Range(0, data.possibleOrders.Length)];
         bonus = UnityEngine.Random.Range(data.minBonus, data.maxBonus + 1);

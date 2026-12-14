@@ -33,6 +33,7 @@ public class Coin : MonoBehaviour
     public void UpdateCoinUI()
     {
         // Update the coin UI here
-        if (coinText != null) coinText.text = totalCoins.ToString();
+        if (coinText != null) 
+            coinText.text = "Money: " + totalCoins.ToString();
     }
 }
