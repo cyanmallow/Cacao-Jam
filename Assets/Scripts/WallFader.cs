@@ -15,23 +15,34 @@ public class WallFader : MonoBehaviour
         renderers = GetComponentsInChildren<Renderer>();
         colliders = GetComponentsInChildren<Collider>();
 
-        // which way does this wall face away from the room? (works for axis-aligned rooms)
-        Vector3 d = transform.position - roomCenter.position;
-        outward = Mathf.Abs(d.x) > Mathf.Abs(d.z)
+        // visual bounds of the whole wall, not just the pivot
+        Bounds b = renderers[0].bounds;
+        foreach (var r in renderers) b.Encapsulate(r.bounds);
+
+        // the wall faces along its THIN axis; the sign says which side of the room it's on
+        Vector3 d = b.center - roomCenter.position;
+        outward = b.size.x < b.size.z
             ? new Vector3(Mathf.Sign(d.x), 0, 0)
             : new Vector3(0, 0, Mathf.Sign(d.z));
     }
 
     void LateUpdate()
     {
-        Vector3 toCam = Camera.main.transform.position - roomCenter.position;
-        toCam.y = 0f;
-        bool shouldHide = Vector3.Dot(outward, toCam.normalized) > hideThreshold;
+        Vector3 camDir = Camera.main.transform.forward;
+        camDir.y = 0f;
+        camDir.Normalize();
+
+        // a wall is "in the way" if it faces toward the camera
+        bool shouldHide = Vector3.Dot(outward, -camDir) > hideThreshold;
+
+        Debug.DrawRay(b_center(), outward * 2f, shouldHide ? Color.red : Color.green);
 
         if (shouldHide == hidden) return;
         hidden = shouldHide;
 
         foreach (var r in renderers) r.enabled = !hidden;
-        foreach (var c in colliders) c.enabled = !hidden;   // so clicks reach customers, not the wall
+        foreach (var c in colliders) c.enabled = !hidden;
     }
+
+    Vector3 b_center() => transform.position + Vector3.up * 2f;
 }
